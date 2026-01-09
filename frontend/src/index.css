@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   IoT Solar Wastewater Treatment Dashboard
+   Futuristic Dark Theme CSS
+   ======================================== */
+
+/* Base Styles */
+:root {
+  --cyber-dark: #0a0a1a;
+  --cyber-darker: #050510;
+  --cyber-panel: #12122a;
+  --cyber-border: #1a1a3e;
+  --neon-blue: #00d4ff;
+  --neon-green: #00ff88;
+  --neon-purple: #8b5cf6;
+  --glass-bg: rgba(18, 18, 42, 0.8);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--cyber-dark);
+  color: #e0e0e0;
+  font-family: 'Rajdhani', sans-serif;
+  line-height: 1.6;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cyber-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cyber-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-blue);
+}
+
+/* ========================================
+   Glass Panel Components
+   ======================================== */
+
+@layer components {
+  .glass-panel {
+    @apply bg-cyber-panel/80 backdrop-blur-md border border-cyber-border rounded-lg;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .glass-panel-hover {
+    @apply glass-panel transition-all duration-300;
+  }
+  
+  .glass-panel-hover:hover {
+    @apply border-neon-blue/50;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+  }
+  
+  /* Neon Glow Effects */
+  .neon-glow-blue {
+    box-shadow: 0 0 10px var(--neon-blue), 0 0 20px rgba(0, 212, 255, 0.3);
+  }
+  
+  .neon-glow-green {
+    box-shadow: 0 0 10px var(--neon-green), 0 0 20px rgba(0, 255, 136, 0.3);
+  }
+  
+  .neon-text-blue {
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+  }
+  
+  .neon-text-green {
+    color: var(--neon-green);
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+  }
+  
+  /* Status Indicators */
+  .status-optimal {
+    @apply bg-status-optimal/20 border-status-optimal text-status-optimal;
+  }
+  
+  .status-normal {
+    @apply bg-status-normal/20 border-status-normal text-status-normal;
+  }
+  
+  .status-warning {
+    @apply bg-status-warning/20 border-status-warning text-status-warning;
+  }
+  
+  .status-critical {
+    @apply bg-status-critical/20 border-status-critical text-status-critical;
+  }
+  
+  /* KPI Cards */
+  .kpi-card {
+    @apply glass-panel p-4 flex flex-col;
+  }
+  
+  .kpi-value {
+    @apply text-3xl font-bold font-tech;
+  }
+  
+  .kpi-label {
+    @apply text-sm text-gray-400 uppercase tracking-wider;
+  }
+  
+  /* Navigation */
+  .nav-link {
+    @apply px-4 py-2 text-gray-400 hover:text-neon-blue transition-colors duration-200;
+  }
+  
+  .nav-link.active {
+    @apply text-neon-blue border-b-2 border-neon-blue;
+  }
+  
+  /* Buttons */
+  .btn-primary {
+    @apply px-6 py-2 bg-neon-blue/20 border border-neon-blue text-neon-blue 
+           rounded-md font-tech uppercase tracking-wider
+           hover:bg-neon-blue/30 transition-all duration-200;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-2 bg-cyber-panel border border-cyber-border text-gray-300
+           rounded-md font-tech uppercase tracking-wider
+           hover:border-neon-blue/50 transition-all duration-200;
+  }
+  
+  /* 3D Scene Container */
+  .scene-container {
+    @apply w-full h-full min-h-[400px] rounded-lg overflow-hidden;
+    background: linear-gradient(180deg, var(--cyber-darker) 0%, var(--cyber-dark) 100%);
+  }
+  
+  /* Chart Container */
+  .chart-container {
+    @apply glass-panel p-4;
+  }
+  
+  /* Grid Layout */
+  .dashboard-grid {
+    @apply grid gap-4;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes pulse-neon {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--neon-blue);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--neon-blue), 0 0 30px rgba(0, 212, 255, 0.5);
+  }
+}
+
+@keyframes flow-particles {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-neon {
+  animation: pulse-neon 2s ease-in-out infinite;
+}
+
+.animate-flow {
+  animation: flow-particles 2s linear infinite;
+}
+
+/* ========================================
+   Typography
+   ======================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+}
+
+.tech-text {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.mono-text {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ========================================
+   3D Scene Overrides
+   ======================================== */
+
+canvas {
+  outline: none;
+}
+
+/* ========================================
+   Responsive Adjustments
+   ======================================== */
+
+@media (max-width: 768px) {
+  .kpi-value {
+    @apply text-2xl;
+  }
+  
+  .scene-container {
+    min-height: 300px;
+  }
+}
